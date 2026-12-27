@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ShadeCrest · Solar string lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg viewBox="0 0 44 40" width="42" height="40" aria-hidden="true"><circle cx="23" cy="16" r="13" fill="#ffb849"/><path d="M1 34Q14 0 23 24T42 16" stroke="#162f40" stroke-width="9" fill="none"/><path d="M1 34Q14 0 23 24T42 16" stroke="#fff" stroke-width="3" fill="none"/></svg>ShadeCrest</div>
+<div class="kicker" data-zh="太阳能光伏实验室">SOLAR STRING LAB</div>
+<button id="lang">简体中文</button></div></header>
+<main class="wrap">
+<div class="intro row">
+<div><h1 data-zh="局部遮阴下的功率峰">Power peaks under partial shade</h1>
+<p data-zh="模拟直流串联电路。改变某段光照，观察最佳工作电压如何移动。">Simulated DC string. Change the light on one section and watch the best voltage shift.</p></div>
+<div class="actions"><select id="preset" aria-label="Scenario"></select><button id="reset" data-zh="还原">Reset</button></div>
+</div>
+<p id="notice" role="alert"></p>
+<section id="stats" aria-live="polite"></section>
+<div class="grid">
+<section class="panel chart">
+<div class="row"><h2 data-zh="功率与电压">Power vs voltage</h2><span id="count"></span></div>
+<div class="keys"><span data-zh="全部峰值">All peaks</span><span data-zh="可用电压范围">Voltage window</span><span data-zh="达到目标">At target or above</span><span data-zh="范围内最优点">Best in window</span></div>
+<svg id="plot" role="img" aria-label="Power in watts against voltage"></svg>
+<div id="probe"></div>
+<label class="range"><span data-zh="探针">Probe</span><input type="range" id="cursor" min="0" max="10000" step="1"></label>
+<p id="insight"></p>
+<details open><summary data-zh="达到目标功率的电压区间">Where can the string reach the target?</summary>
+<label class="range"><strong id="pct"></strong><input id="target" type="range" min="1" max="100" value="70"></label>
+<div id="bands"></div></details>
+</section>
+<section class="panel controls">
+<div class="row"><h2 data-zh="串联分段">Series sections</h2><span>W/m²</span></div>
+<p data-zh="点选分段调节光照。橙色斜线表示范围内最优点处的旁路。">Pick a section to edit. Orange stripes mark bypass at the window optimum.</p>
+<div id="array"></div>
+<label class="range"><b id="which"></b><input id="light" type="range" min="0" max="1200" step="1"></label>
+<form id="editor">
+<label><span data-zh="各段辐照度，逗号分隔，1 至 24 段">Irradiance · 1–24 values, comma separated</span>
+<textarea id="list" rows="2" required></textarea></label>
+<div class="fields">
+<label><span data-zh="最低电压 V">Min V</span><input id="low" required inputmode="decimal"></label>
+<label><span data-zh="最高电压 V">Max V</span><input id="high" required inputmode="decimal"></label>
+<label><span data-zh="电池温度 °C">Cell °C</span><input id="temp" required inputmode="decimal"></label>
+<label><span data-zh="旁路压降 V">Diode V</span><input id="drop" required inputmode="decimal"></label>
+</div>
+<p id="problem" role="alert"></p>
+<div class="actions"><button class="primary" id="apply" data-zh="应用参数">Apply inputs</button><button type="button" id="full" data-zh="全电压范围">Full range</button></div>
+</form>
+</section>
+</div>
+<div class="twins">
+<section class="panel"><h2 data-zh="逐峰核对">Inspect the peaks</h2>
+<p data-zh="选择工作点移动探针。末列是旁路段数。">Select a point to move the probe. The last column counts bypassed sections.</p>
+<div id="points"></div><p id="electrical"></p>
+<p data-zh="从最高允许电压向下寻找，遇到首个局部峰或下坡就停。仅为对照策略。">The first-stop rule starts at the highest allowed voltage and stops when power would fall. This is an illustrative baseline.</p></section>
+<section class="panel"><h2 data-zh="一次只恢复一段">Restore one section</h2>
+<p id="restoreHelp"></p><div id="repairs"></div><p id="reference"></p>
+<h2 class="sensitivity" data-zh="改变最低电压">Vary the lower limit</h2>
+<p id="limitHelp"></p><div id="limits"></div>
+<p data-zh="高亮行对应当前下限。点击区间试用中点。切换处两种解可能并列，表中数值已取整到毫伏。">The active row is shaded. Pick a range to try its midpoint. Solutions can tie at a switch. Values are rounded to millivolts.</p>
+</section></div>
+<section class="panel">
+<h2 data-zh="导入与导出">Save and replay</h2>
+<p data-zh="导入本工具导出的 string.json，最大 8 KiB。计算和文件处理均在浏览器内完成。">Load a saved string.json up to 8 KiB. Files and calculations stay in this browser.</p>
+<div class="actions downloads"><input id="file" aria-label="JSON" type="file" hidden accept=".json"><button id="load" class="primary" data-zh="导入 JSON">Load JSON</button>
+<button id="string">string.json</button><button id="analysis">analysis.json</button><button id="peaks">peaks.csv</button><button id="curve">curve.csv</button><button id="bandFile">bands.csv</button><button id="recovery">recovery.csv</button></div>
+<p id="fileNote" role="status"></p>
+</section>
+<footer>
+<strong data-zh="模型与适用范围">Model &amp; limits</strong>
+<p data-zh="每段采用公开 CS5P-220M 示例参数的三分之一，假设恒定旁路压降和一致的电池温度。只计算稳态直流功率，未模拟逆变器动态、热斑或实际接线。仅供研究与教学，请勿用于设备选型或安全判断。">Each section models one third of the CS5P-220M example with a fixed bypass drop and common cell temperature. Steady-state DC only. Inverter dynamics, hot spots and actual wiring are outside the model. For exploration and teaching only. Do not size or operate equipment from this simulation.</p>
+<a href="https://github.com/loaff123/shadecrest" data-zh="源码、方程与验证记录 ↗">Source, equations and validation ↗</a>
+</footer>
+</main></body></html>
