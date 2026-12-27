@@ -1,6 +1,6 @@
 # ShadeCrest
 
-[简体中文](#简体中文)
+[Open the explorer](https://loaff123.github.io/shadecrest/) · [简体中文](#简体中文)
 
 Raise the minimum voltage of the example solar string from **105 V to 107 V** and the best operating point jumps from **105 V to 139.32 V**. The dominant peak is already outside the window. A second peak takes over when the voltage floor passes **106.479 V**.
 
