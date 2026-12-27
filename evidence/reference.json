@@ -1,0 +1,18 @@
+{
+  "cases": 160,
+  "corruptions_rejected": 14,
+  "empty_windows": 19,
+  "fixed": 16,
+  "limit_regimes": 868,
+  "max_abs_error": {
+    "i": 5.196e-14,
+    "p": 4.657e-11,
+    "v": 7.29e-12
+  },
+  "multicrest": 136,
+  "peaks": 1043,
+  "seed": 824571,
+  "seeded": 144,
+  "target_sets": 800,
+  "voltage_bands": 871
+}

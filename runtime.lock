@@ -1,0 +1,3 @@
+Node.js 24.22.3 standard modules only
+CPython 3.12.14 optional verification with requirements.txt
+Chromium 156.0.8078.79 browser checks

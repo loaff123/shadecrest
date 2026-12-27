@@ -1,0 +1,379 @@
+{
+  "corruptions_rejected": 36,
+  "pvlib": "0.13.1",
+  "shaded": [
+    {
+      "abs_active_residual_below_A": 1e-07,
+      "active_replays": 10,
+      "bypass_counts": [
+        0,
+        1,
+        2
+      ],
+      "input": {
+        "drop": 0.5,
+        "irradiance": [
+          1000,
+          300,
+          900
+        ],
+        "temperature": 25,
+        "window": [
+          0,
+          700
+        ]
+      },
+      "peaks_W": [
+        77.25224715,
+        135.0088485,
+        68.64145636
+      ]
+    },
+    {
+      "abs_active_residual_below_A": 1e-07,
+      "active_replays": 10,
+      "bypass_counts": [
+        0,
+        1,
+        2
+      ],
+      "input": {
+        "drop": 0.5,
+        "irradiance": [
+          1000,
+          300,
+          900
+        ],
+        "temperature": 25,
+        "window": [
+          19,
+          21
+        ]
+      },
+      "peaks_W": [
+        77.25224715,
+        135.0088485,
+        68.64145636
+      ]
+    },
+    {
+      "abs_active_residual_below_A": 1e-07,
+      "active_replays": 20,
+      "bypass_counts": [
+        0,
+        2,
+        4
+      ],
+      "input": {
+        "drop": 0.4,
+        "irradiance": [
+          950,
+          950,
+          850,
+          820,
+          200,
+          200
+        ],
+        "temperature": 55,
+        "window": [
+          48,
+          72
+        ]
+      },
+      "peaks_W": [
+        90.96240828,
+        216.2646683,
+        112.1076235
+      ]
+    },
+    {
+      "abs_active_residual_below_A": 1e-07,
+      "active_replays": 15,
+      "bypass_counts": [
+        2,
+        3,
+        4
+      ],
+      "input": {
+        "drop": 0.2,
+        "irradiance": [
+          800,
+          0,
+          0,
+          400,
+          800,
+          600
+        ],
+        "temperature": 0,
+        "window": [
+          10,
+          45
+        ]
+      },
+      "peaks_W": [
+        148.0881618,
+        159.1616793,
+        129.0582003
+      ]
+    },
+    {
+      "abs_active_residual_below_A": 1e-07,
+      "active_replays": 19,
+      "bypass_counts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "input": {
+        "drop": 1,
+        "irradiance": [
+          0,
+          1200,
+          300,
+          150,
+          800,
+          1100
+        ],
+        "temperature": 75,
+        "window": [
+          10.125,
+          10.126
+        ]
+      },
+      "peaks_W": [
+        52.71116516,
+        81.21151512,
+        138.6822978,
+        103.5057342
+      ]
+    },
+    {
+      "abs_active_residual_below_A": 1e-07,
+      "active_replays": 40,
+      "bypass_counts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "input": {
+        "drop": 0.7,
+        "irradiance": [
+          10,
+          20,
+          40,
+          80,
+          160,
+          320,
+          640,
+          1200
+        ],
+        "temperature": -10,
+        "window": [
+          0,
+          700
+        ]
+      },
+      "peaks_W": [
+        7.801634642,
+        13.67968715,
+        23.40753873,
+        38.69542613,
+        60.71666602,
+        87.30648457,
+        105.6133832,
+        74.30089303
+      ]
+    },
+    {
+      "abs_active_residual_below_A": 1e-07,
+      "active_replays": 60,
+      "bypass_counts": [
+        0,
+        12
+      ],
+      "input": {
+        "drop": 0.55,
+        "irradiance": [
+          1000,
+          1000,
+          1000,
+          300,
+          300,
+          300,
+          1000,
+          1000,
+          1000,
+          300,
+          300,
+          300,
+          1000,
+          1000,
+          1000,
+          300,
+          300,
+          300,
+          1000,
+          1000,
+          1000,
+          300,
+          300,
+          300
+        ],
+        "temperature": 42,
+        "window": [
+          180,
+          300
+        ]
+      },
+      "peaks_W": [
+        552.0723715,
+        776.7360221
+      ]
+    },
+    {
+      "abs_active_residual_below_A": 1e-07,
+      "active_replays": 8,
+      "bypass_counts": [
+        0,
+        1,
+        2
+      ],
+      "input": {
+        "drop": 0.5,
+        "irradiance": [
+          1,
+          500,
+          900
+        ],
+        "temperature": 40,
+        "window": [
+          500,
+          600
+        ]
+      },
+      "peaks_W": [
+        0.2258181501,
+        74.33008746,
+        57.29827004
+      ]
+    },
+    {
+      "abs_active_residual_below_A": 1e-07,
+      "active_replays": 72,
+      "bypass_counts": [
+        0
+      ],
+      "input": {
+        "drop": 1,
+        "irradiance": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "temperature": -10,
+        "window": [
+          0,
+          700
+        ]
+      },
+      "peaks_W": [
+        3.580749112e-12
+      ]
+    }
+  ],
+  "uniform": [
+    {
+      "irradiance": 1000,
+      "planner_W": 187.86847337,
+      "pvlib_W": 187.86847337,
+      "temperature": 55
+    },
+    {
+      "irradiance": 800,
+      "planner_W": 151.72575654,
+      "pvlib_W": 151.72575654,
+      "temperature": 55
+    },
+    {
+      "irradiance": 600,
+      "planner_W": 114.35537987,
+      "pvlib_W": 114.35537987,
+      "temperature": 55
+    },
+    {
+      "irradiance": 400,
+      "planner_W": 89.20437659,
+      "pvlib_W": 89.20437659,
+      "temperature": 25
+    },
+    {
+      "irradiance": 400,
+      "planner_W": 82.67679089,
+      "pvlib_W": 82.67679089,
+      "temperature": 40
+    },
+    {
+      "irradiance": 400,
+      "planner_W": 75.97765557,
+      "pvlib_W": 75.97765557,
+      "temperature": 55
+    },
+    {
+      "irradiance": 1000,
+      "planner_W": 219.96425547,
+      "pvlib_W": 219.96425547,
+      "temperature": 25
+    },
+    {
+      "irradiance": 1,
+      "planner_W": 0.2057718,
+      "pvlib_W": 0.2057718,
+      "temperature": -10
+    },
+    {
+      "irradiance": 1,
+      "planner_W": 0.09082105,
+      "pvlib_W": 0.09082105,
+      "temperature": 75
+    },
+    {
+      "irradiance": 1200,
+      "planner_W": 303.13644775,
+      "pvlib_W": 303.13644775,
+      "temperature": -10
+    },
+    {
+      "irradiance": 1200,
+      "planner_W": 196.2286618,
+      "pvlib_W": 196.2286618,
+      "temperature": 75
+    }
+  ]
+}

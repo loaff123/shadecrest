@@ -1,0 +1,13 @@
+{
+  "irradiance": [
+    300,
+    300,
+    500
+  ],
+  "temperature": 55,
+  "drop": 0.5,
+  "window": [
+    80,
+    140
+  ]
+}
